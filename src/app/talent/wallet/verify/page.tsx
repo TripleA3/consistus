@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AppShell } from "@/components/layout/AppShell";
+import { ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { Button, ButtonLink, Card, Field, Input, PageHeader, Select } from "@/components/kit";
+import { AppShell } from "@/components/shell/AppShell";
 import { RequireAuth } from "@/components/auth/RequireAuth";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
-import { Icon } from "@/components/ui/Icon";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { updateTalentDirectoryProfile } from "@/lib/api/talents";
 
@@ -40,60 +39,54 @@ function VerifyView() {
   if (!user) return null;
 
   return (
-    <AppShell>
-      <div className="mx-auto flex max-w-md flex-col gap-6 px-4 py-10 sm:px-8">
-        <ButtonLink href="/talent/wallet" variant="neutral" size="sm" className="w-fit gap-2">
-          <Icon name="arrow-left" className="size-4" />
-          Back to wallet
-        </ButtonLink>
+    <AppShell name={user.name} avatarUrl={user.avatarUrl}>
+      <PageHeader
+        title="Get verified"
+        subtitle="Verified talent get a badge and priority placement."
+        back="/talent/wallet"
+      />
 
+      <div className="mx-auto max-w-md">
         {status === "form" ? (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5 rounded-2xl border border-card-border bg-white p-6">
-            <div>
-              <h1 className="text-xl font-semibold text-text">Get verified</h1>
-              <p className="mt-1 text-sm text-slate-500">
-                Verified talent get a badge on their profile and priority placement.
-              </p>
-            </div>
-            <label className="flex flex-col gap-1.5">
-              <span className="text-sm font-medium text-ink">ID type</span>
-              <select
-                name="idType"
-                defaultValue="national-id"
-                className="rounded-lg border border-input-border bg-white px-3.5 py-2.5 text-base text-ink shadow-card"
-              >
-                <option value="national-id">National ID</option>
-                <option value="passport">Passport</option>
-                <option value="drivers-license">Driver&apos;s license</option>
-              </select>
-            </label>
-            <Input name="idNumber" label="ID number" placeholder="Enter your ID number" required />
-            <Button type="submit" variant="accent">
-              Submit for review
-            </Button>
-          </form>
+          <Card className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <Field label="ID type" htmlFor="id-type">
+                <Select id="id-type" name="idType" defaultValue="national-id">
+                  <option value="national-id">National ID</option>
+                  <option value="passport">Passport</option>
+                  <option value="drivers-license">Driver&apos;s licence</option>
+                </Select>
+              </Field>
+
+              <Field label="ID number" htmlFor="id-number" required>
+                <Input id="id-number" name="idNumber" placeholder="Enter your ID number" required />
+              </Field>
+
+              <Button type="submit" size="lg" block>
+                Submit for review
+              </Button>
+            </form>
+          </Card>
         ) : null}
 
         {status === "pending" ? (
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-card-border bg-white p-10 text-center">
-            <span className="size-10 animate-spin rounded-full border-4 border-lime-100 border-t-lime-500" />
-            <p className="text-sm text-slate-500">Reviewing your details…</p>
-          </div>
+          <Card className="flex flex-col items-center gap-3 py-12 text-center">
+            <span className="size-10 animate-spin rounded-full border-4 border-muted border-t-cta" />
+            <p className="text-body-md text-muted-foreground">Reviewing your details…</p>
+          </Card>
         ) : null}
 
         {status === "verified" ? (
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-card-border bg-white p-10 text-center">
-            <span className="flex size-14 items-center justify-center rounded-full bg-lime-100 text-lime-500">
-              <Icon name="shield" className="size-7" />
-            </span>
-            <h1 className="text-xl font-semibold text-text">You&apos;re verified!</h1>
-            <p className="text-sm text-slate-500">
+          <Card className="py-10 text-center">
+            <ShieldCheck size={56} weight="fill" className="mx-auto text-success" />
+            <h2 className="mt-3 text-headline-sm">You&apos;re verified</h2>
+            <p className="mt-1 text-body-lg text-muted-foreground">
               Your profile now shows the verified badge to fans.
             </p>
-            <ButtonLink href={`/talent/${user.id}`} variant="accent" className="rounded-full">
+            <ButtonLink href={`/talent/${user.id}`} size="lg" className="mt-5">
               View my profile
             </ButtonLink>
-          </div>
+          </Card>
         ) : null}
       </div>
     </AppShell>
