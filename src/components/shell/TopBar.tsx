@@ -11,7 +11,8 @@ import { BrandLogo } from "@/components/kit/BrandLogo";
 type TopBarProps = {
   /** Shown on the rewards chip. */
   level?: number;
-  points?: number;
+  /** The chip's label, which only appears once the bar has room for it. */
+  rewardLabel?: string;
   unreadNotifications?: boolean;
   avatarUrl?: string;
   name?: string;
@@ -19,7 +20,7 @@ type TopBarProps = {
 
 export function TopBar({
   level = 1,
-  points = 0,
+  rewardLabel,
   unreadNotifications = false,
   avatarUrl,
   name = "You",
@@ -31,15 +32,19 @@ export function TopBar({
   return (
     <header
       data-header
-      className="sticky top-0 z-[var(--z-sticky)] h-14 border-b border-border bg-card shadow-xs sm:h-16"
+      className="sticky top-0 z-[var(--z-sticky)] bg-card shadow-xs"
     >
-      <div className="mx-auto flex h-full max-w-[var(--page-max)] items-center gap-3 px-3 sm:px-4">
-        <Link href="/" className="shrink-0" aria-label="Fannero home">
+      <div className="mx-auto flex min-h-14 max-w-[var(--page-max)] items-center gap-4 px-3 py-2 min-[600px]:min-h-16 min-[600px]:px-[var(--gutter)] min-[600px]:py-3">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center"
+          aria-label="Fannero home"
+        >
           <BrandLogo size={32} />
         </Link>
 
         {/* Desktop pill nav. The bottom tab bar takes over below 900px. */}
-        <nav className="ml-2 hidden items-center gap-1 min-[900px]:flex">
+        <nav className="ml-2 hidden min-w-0 gap-1 overflow-hidden min-[900px]:flex">
           {items.map((item) => {
             const active = isActive(item, pathname);
             const Icon = item.icon;
@@ -48,12 +53,15 @@ export function TopBar({
                 key={item.href}
                 href={item.href}
                 data-pill
+                title={item.label}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2 rounded-pill px-3 py-2 text-[13px] font-bold transition-colors ${
-                  active ? "bg-cta text-cta-foreground" : "text-foreground hover:bg-accent"
+                className={`flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-pill px-3 text-sm transition-colors min-[1080px]:px-4 ${
+                  active
+                    ? "bg-cta font-bold text-cta-foreground"
+                    : "font-semibold text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                 }`}
               >
-                <Icon size={18} weight={active ? "fill" : "bold"} />
+                <Icon size={14} weight={active ? "fill" : "bold"} />
                 {/* Labels drop out before the bar gets crowded. */}
                 <span className="hidden min-[1080px]:inline">{item.label}</span>
               </Link>
@@ -62,15 +70,20 @@ export function TopBar({
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          {/* The design shows this as a plain 40px lime circle carrying the
-              level; the point total rides along for screen readers. */}
+          {/* A lime pill carrying the level in an indigo disc. The standing
+              label only appears once the bar is wide enough for it. */}
           <Link
             href="/rewards"
             data-pill
-            aria-label={`Level ${level}, ${points.toLocaleString("en-US")} points`}
-            className="flex size-10 shrink-0 items-center justify-center rounded-full bg-cta text-label-lg text-cta-foreground"
+            aria-label={rewardLabel ? `Rewards: ${rewardLabel}` : "Rewards"}
+            className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill bg-cta pl-1.5 pr-1.5 text-sm font-bold text-cta-foreground min-[1180px]:pr-3.5"
           >
-            {level}
+            <span className="grid size-7 place-items-center rounded-full bg-indigo-900 text-xs font-extrabold text-lime-400">
+              {level}
+            </span>
+            {rewardLabel ? (
+              <span className="hidden min-[1180px]:inline">{rewardLabel}</span>
+            ) : null}
           </Link>
 
           {/* On phones the theme toggle lives in Account → Settings → Appearance. */}
@@ -81,13 +94,13 @@ export function TopBar({
           <Link
             href="/notifications"
             aria-label="Notifications"
-            className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground hover:bg-accent"
+            className="relative grid size-10 shrink-0 place-items-center rounded-full bg-muted text-foreground hover:bg-secondary"
           >
-            <Bell size={21} weight="bold" />
+            <Bell size={18} weight="bold" />
             {unreadNotifications ? (
               <span
                 aria-label="unread"
-                className="absolute right-2.5 top-2.5 size-2 rounded-full bg-destructive"
+                className="absolute right-[9px] top-2 size-2 rounded-full bg-destructive ring-2 ring-muted"
               />
             ) : null}
           </Link>
@@ -101,7 +114,7 @@ export function TopBar({
                 className="size-10 rounded-full object-cover"
               />
             ) : (
-              <span className="flex size-10 items-center justify-center rounded-full bg-secondary text-[13px] font-extrabold text-secondary-foreground">
+              <span className="grid size-10 place-items-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">
                 {name.charAt(0).toUpperCase()}
               </span>
             )}

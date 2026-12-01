@@ -6,7 +6,9 @@ import {
   VideoCamera,
   CalendarBlank,
   Wallet,
-  QrCode,
+  ChartLineUp,
+  PaperPlaneTilt,
+  Scan,
 } from "@phosphor-icons/react/dist/ssr";
 
 export type Role = "fan" | "talent" | "organizer";
@@ -16,6 +18,8 @@ export const ROLES: Role[] = ["fan", "talent", "organizer"];
 export type NavItem = {
   href: string;
   label: string;
+  /** Bottom-tab label, which drops the possessive the top nav can afford. */
+  short?: string;
   icon: Icon;
   /** Marks the tab active for any route beneath it, not just an exact match. */
   match?: (pathname: string) => boolean;
@@ -28,40 +32,47 @@ const discover: NavItem = {
   match: (p) => p === "/",
 };
 
+const community: NavItem = { href: "/community", label: "Community", icon: UsersThree };
+const wallet: NavItem = { href: "/wallet", label: "Wallet", icon: Wallet };
+const analytics: NavItem = { href: "/analytics", label: "Analytics", icon: ChartLineUp };
+
 /**
- * Tabs per role, in the order the handoff lists them. Talent and organizer
- * get a Create FAB in the centre, so their arrays are split either side of
- * it by the tab bar.
+ * Tabs per role, exactly as the Shell component defines them. Talent and
+ * organizer carry five, and the tab bar shows the first four either side of
+ * the Create FAB — Analytics is reachable from the desktop nav only.
  */
 export const NAV_BY_ROLE: Record<Role, NavItem[]> = {
   fan: [
     discover,
     { href: "/events", label: "Events", icon: CalendarBlank },
     { href: "/tickets", label: "Tickets", icon: Ticket },
-    { href: "/community", label: "Community", icon: UsersThree },
-    { href: "/requests/sent", label: "Requests", icon: VideoCamera },
+    community,
+    { href: "/requests", label: "Requests", icon: PaperPlaneTilt },
   ],
   talent: [
     discover,
-    { href: "/requests", label: "Requests", icon: VideoCamera },
-    { href: "/community", label: "Community", icon: UsersThree },
-    { href: "/wallet", label: "Wallet", icon: Wallet },
+    { href: "/talent/requests", label: "Requests", icon: VideoCamera },
+    community,
+    wallet,
+    analytics,
   ],
   organizer: [
     discover,
     {
       href: "/events?tab=hosting",
-      label: "Events",
+      label: "My events",
+      short: "Events",
       icon: CalendarBlank,
       match: (p) => p.startsWith("/events"),
     },
     {
       href: "/tickets?mode=scan",
       label: "Check-in",
-      icon: QrCode,
+      icon: Scan,
       match: (p) => p.startsWith("/tickets"),
     },
-    { href: "/wallet", label: "Wallet", icon: Wallet },
+    wallet,
+    analytics,
   ],
 };
 
@@ -69,6 +80,9 @@ export const NAV_BY_ROLE: Record<Role, NavItem[]> = {
 export function hasCreateFab(role: Role) {
   return role === "talent" || role === "organizer";
 }
+
+/** Where the centre FAB goes: straight to the organizer's own event list. */
+export const CREATE_HREF = "/events?tab=hosting";
 
 export function isActive(item: NavItem, pathname: string) {
   if (item.match) return item.match(pathname);

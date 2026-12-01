@@ -114,7 +114,7 @@ function WithdrawFlow() {
   return (
     <AppShell>
       <div className="mx-auto flex max-w-md flex-col gap-6 px-4 py-10 sm:px-8">
-        <ButtonLink href="/talent/wallet" variant="neutral" size="sm" className="w-fit gap-2">
+        <ButtonLink href="/wallet" variant="neutral" size="sm" className="w-fit gap-2">
           <Icon name="arrow-left" className="size-4" />
           Back to wallet
         </ButtonLink>
@@ -145,7 +145,7 @@ function WithdrawFlow() {
             {methods.length === 0 ? (
               <div className="flex flex-col gap-3 text-center text-sm text-slate-500">
                 <p>You haven&apos;t added a withdrawal method yet.</p>
-                <ButtonLink href="/talent/wallet/methods" variant="accent">
+                <ButtonLink href="/wallet/methods" variant="accent">
                   Add a method
                 </ButtonLink>
               </div>
@@ -204,7 +204,7 @@ function WithdrawFlow() {
               {format.format(Number(amount))} is being sent to {selectedMethod?.label}. This
               usually takes 1–2 business days.
             </p>
-            <ButtonLink href="/talent/wallet" variant="accent" className="rounded-full">
+            <ButtonLink href="/wallet" variant="accent" className="rounded-full">
               Back to wallet
             </ButtonLink>
           </div>

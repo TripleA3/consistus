@@ -25,7 +25,7 @@ export default async function HomePage() {
   const talents = talentUsers.filter((talent) => talent.talentProfile);
 
   return (
-    <AppShell level={12} points={660} unreadNotifications name="Ada Okafor">
+    <AppShell level={12} rewardLabel="1,250 pts" unreadNotifications name="Ada Okafor">
       <HeroPanel name="Ada Okafor" />
       <LiveTicker />
 

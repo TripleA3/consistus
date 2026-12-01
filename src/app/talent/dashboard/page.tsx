@@ -27,7 +27,7 @@ const TOOLS: { href: string; label: string; description: string; icon: PhosphorI
     icon: CalendarPlus,
   },
   {
-    href: "/talent/wallet",
+    href: "/wallet",
     label: "Wallet",
     description: "Track earnings and withdraw to your bank.",
     icon: Wallet,
@@ -39,7 +39,7 @@ const TOOLS: { href: string; label: string; description: string; icon: PhosphorI
     icon: Bell,
   },
   {
-    href: "/talent/analytics",
+    href: "/analytics",
     label: "Analytics",
     description: "Earnings, request volume and event performance.",
     icon: ChartLine,

@@ -68,7 +68,7 @@ function MethodsView() {
       <PageHeader
         title="Withdrawal methods"
         subtitle="Where your earnings land."
-        back="/talent/wallet"
+        back="/wallet"
       />
 
       {methods.length === 0 ? (

@@ -8,21 +8,21 @@ type BrandLogoProps = {
   className?: string;
 };
 
-/** The lockup: indigo tile with a lime star, then "Fannero". */
+/** The lockup: indigo tile with a white star, then "Fannero" in indigo. */
 export function BrandLogo({ size = 32, markOnly = false, className = "" }: BrandLogoProps) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <span
         style={{ width: size, height: size, borderRadius: Math.round(size * 0.3) }}
-        className="flex shrink-0 items-center justify-center bg-primary text-cta"
+        className="flex shrink-0 items-center justify-center bg-primary text-primary-foreground"
       >
-        <Star weight="fill" size={Math.round(size * 0.5)} />
+        <Star weight="bold" size={Math.round(size * 0.5)} />
       </span>
 
       {markOnly ? null : (
         <span
           style={{ fontSize: Math.round(size * 0.625) }}
-          className="font-extrabold tracking-[-0.025em]"
+          className="font-extrabold tracking-[-0.03em] text-primary"
         >
           Fannero
         </span>

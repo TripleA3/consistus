@@ -23,7 +23,7 @@ const columns: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: "/talent/requests", label: "Requests inbox" },
       { href: "/talent/events/new", label: "Create an event" },
-      { href: "/talent/wallet", label: "Wallet" },
+      { href: "/wallet", label: "Wallet" },
     ],
   },
   {

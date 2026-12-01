@@ -21,9 +21,9 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(next)}
       aria-label={`Theme: ${LABELS[theme]}. Switch to ${LABELS[next]}.`}
-      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground hover:bg-accent"
+      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-foreground hover:bg-secondary"
     >
-      <Icon size={20} weight="bold" />
+      <Icon size={18} weight="bold" />
     </button>
   );
 }

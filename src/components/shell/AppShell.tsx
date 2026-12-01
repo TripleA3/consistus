@@ -6,7 +6,7 @@ type AppShellProps = {
   children: ReactNode;
   /** Passed through to the top bar's rewards chip, bell and avatar. */
   level?: number;
-  points?: number;
+  rewardLabel?: string;
   unreadNotifications?: boolean;
   avatarUrl?: string;
   name?: string;

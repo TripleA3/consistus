@@ -70,7 +70,7 @@ function WalletView() {
           </p>
         </div>
 
-        <ButtonLink href="/talent/wallet/withdraw" className="h-12 shrink-0 px-6">
+        <ButtonLink href="/wallet/withdraw" className="h-12 shrink-0 px-6">
           Withdraw
         </ButtonLink>
       </div>
@@ -79,7 +79,7 @@ function WalletView() {
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="text-title-lg">Withdrawal methods</h2>
           <ButtonLink
-            href="/talent/wallet/methods"
+            href="/wallet/methods"
             variant="secondary"
             size="sm"
             className="h-10"

@@ -43,7 +43,7 @@ function VerifyView() {
       <PageHeader
         title="Get verified"
         subtitle="Verified talent get a badge and priority placement."
-        back="/talent/wallet"
+        back="/wallet"
       />
 
       <div className="mx-auto max-w-md">
