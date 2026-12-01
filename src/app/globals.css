@@ -64,10 +64,14 @@
   --color-indigo-100: var(--indigo-100);
   --color-indigo-200: var(--indigo-200);
   --color-indigo-300: var(--indigo-300);
+  --color-indigo-500: var(--indigo-500);
+  --color-indigo-700: var(--indigo-700);
   --color-indigo-800: var(--indigo-800);
   --color-indigo-900: var(--indigo-900);
   --color-indigo-950: var(--indigo-950);
+  --color-lime-300: var(--lime-300);
   --color-lime-400: var(--lime-400);
+  --color-white: var(--white);
   --color-ink-100: var(--ink-100);
   --color-ink-850: var(--ink-850);
   --color-ink-900: var(--ink-900);
