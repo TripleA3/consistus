@@ -5,7 +5,9 @@ import { money } from "@/lib/format";
 import { eventPhoto } from "@/lib/images";
 import type { EventItem } from "@/lib/types";
 
-const MONTH = new Intl.DateTimeFormat("en-GB", {
+// en-US, not en-GB: the design's chip is three letters, and en-GB spells
+// September "Sept", which breaks the chip's two-line rhythm.
+const MONTH = new Intl.DateTimeFormat("en-US", {
   month: "short",
   timeZone: "Africa/Lagos",
 });

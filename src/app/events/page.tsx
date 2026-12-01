@@ -1,4 +1,5 @@
-import { PageHeader } from "@/components/kit";
+import Link from "next/link";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { AppShell } from "@/components/shell/AppShell";
 import { EventsBrowser } from "@/components/events/EventsBrowser";
 import { fetchEvents } from "@/lib/api/events";
@@ -11,11 +12,13 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
 
   return (
     <AppShell>
-      <PageHeader
-        title="What's"
-        accent="on"
-        subtitle="Concerts, comedy, tech nights and more."
-      />
+      <Link
+        href="/"
+        className="mb-2 flex w-fit items-center gap-1.5 text-sm font-bold text-link"
+      >
+        <ArrowLeft size={14} weight="bold" />
+        Discover
+      </Link>
       <EventsBrowser
         events={events}
         initialCategory={typeof category === "string" ? category : "all"}

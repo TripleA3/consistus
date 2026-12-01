@@ -3,13 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell } from "@phosphor-icons/react/dist/ssr";
-import { NAV_BY_ROLE, isActive } from "@/lib/roles";
+import { NAV_BY_ROLE, isActive, type Role } from "@/lib/roles";
 import { useRole } from "@/components/shell/useRole";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { BrandLogo } from "@/components/kit/BrandLogo";
 
+/**
+ * What the rewards chip reads by default, as the Shell component has it.
+ * XP and points aren't on the user record yet; they arrive with Prisma.
+ */
+const REWARD: Record<Role, { level: number; label: string }> = {
+  fan: { level: 12, label: "1,250 pts" },
+  talent: { level: 2, label: "Rising star" },
+  organizer: { level: 12, label: "1,250 pts" },
+};
+
 type TopBarProps = {
-  /** Shown on the rewards chip. */
+  /** Shown on the rewards chip; defaults to the viewer's role. */
   level?: number;
   /** The chip's label, which only appears once the bar has room for it. */
   rewardLabel?: string;
@@ -19,7 +29,7 @@ type TopBarProps = {
 };
 
 export function TopBar({
-  level = 1,
+  level,
   rewardLabel,
   unreadNotifications = false,
   avatarUrl,
@@ -28,6 +38,9 @@ export function TopBar({
   const pathname = usePathname();
   const { role } = useRole();
   const items = NAV_BY_ROLE[role];
+  const reward = REWARD[role];
+  const shownLevel = level ?? reward.level;
+  const shownLabel = rewardLabel ?? reward.label;
 
   return (
     <header
@@ -75,15 +88,13 @@ export function TopBar({
           <Link
             href="/rewards"
             data-pill
-            aria-label={rewardLabel ? `Rewards: ${rewardLabel}` : "Rewards"}
+            aria-label={`Rewards: ${shownLabel}`}
             className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill bg-cta pl-1.5 pr-1.5 text-sm font-bold text-cta-foreground min-[1180px]:pr-3.5"
           >
             <span className="grid size-7 place-items-center rounded-full bg-indigo-900 text-xs font-extrabold text-lime-400">
-              {level}
+              {shownLevel}
             </span>
-            {rewardLabel ? (
-              <span className="hidden min-[1180px]:inline">{rewardLabel}</span>
-            ) : null}
+            <span className="hidden min-[1180px]:inline">{shownLabel}</span>
           </Link>
 
           {/* On phones the theme toggle lives in Account → Settings → Appearance. */}
