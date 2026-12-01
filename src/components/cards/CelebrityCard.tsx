@@ -19,17 +19,26 @@ const CATEGORY_LABEL: Record<TalentProfile["category"], string> = {
  * category badge, with the name and video rate sitting underneath on the
  * page rather than on a card.
  */
-export function CelebrityCard({ talent, profile }: { talent: User; profile: TalentProfile }) {
+export function CelebrityCard({
+  talent,
+  profile,
+  photo,
+}: {
+  talent: User;
+  profile: TalentProfile;
+  /** From talentPhotos(), so neighbours take different fallback photos. */
+  photo?: string;
+}) {
   return (
     <Link href={`/talent/${talent.id}`} className="group block">
-      <div className="relative overflow-hidden rounded-lg">
+      <div className="relative overflow-hidden rounded-[20px]">
         <CoverPlaceholder
-          src={talentPhoto(talent.id, talent.name)}
+          src={photo ?? talentPhoto(talent.id, talent.name)}
           alt=""
           seed={talent.id}
-          className="aspect-[195/244] rounded-lg"
+          className="aspect-[4/5] rounded-[20px]"
         />
-        <span className="absolute left-2.5 top-2.5 rounded-pill bg-card/92 px-2.5 py-1 text-label-md text-foreground backdrop-blur-[6px]">
+        <span className="absolute left-2.5 top-2.5 flex h-6 items-center rounded-pill bg-card px-2.5 text-[11px] font-bold text-foreground">
           {CATEGORY_LABEL[profile.category]}
         </span>
       </div>
@@ -37,7 +46,7 @@ export function CelebrityCard({ talent, profile }: { talent: User; profile: Tale
       <p className="mt-2 flex items-center gap-1 text-title-md">
         <span className="truncate">{talent.name}</span>
         {profile.verified ? (
-          <SealCheck size={15} weight="fill" className="shrink-0 text-link" aria-label="Verified" />
+          <SealCheck size={15} weight="fill" className="shrink-0 text-primary" aria-label="Verified" />
         ) : null}
       </p>
       <p className="text-body-md text-muted-foreground">

@@ -10,6 +10,8 @@ type AppShellProps = {
   unreadNotifications?: boolean;
   avatarUrl?: string;
   name?: string;
+  /** Full-bleed content below the page gutter, for the site footer. */
+  footer?: ReactNode;
 };
 
 /**
@@ -19,13 +21,14 @@ type AppShellProps = {
  * `main` carries the page gutter and, on phones, bottom padding that clears
  * the tab bar and the home indicator (see tokens/mobile.css).
  */
-export function AppShell({ children, ...bar }: AppShellProps) {
+export function AppShell({ children, footer, ...bar }: AppShellProps) {
   return (
     <>
       <TopBar {...bar} />
       <main className="mx-auto w-full max-w-[var(--page-max)] flex-1 px-[var(--gutter)] pb-10 pt-5">
         {children}
       </main>
+      {footer}
       <BottomTabBar />
     </>
   );

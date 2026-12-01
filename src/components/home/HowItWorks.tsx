@@ -1,49 +1,54 @@
-import { Icon, type IconName } from "@/components/ui/Icon";
+import {
+  MagnifyingGlass,
+  PaperPlaneTilt,
+  ShieldCheck,
+} from "@phosphor-icons/react/dist/ssr";
+import type { Icon } from "@phosphor-icons/react";
 
-const steps: { icon: IconName; title: string; description: string }[] = [
+const STEPS: { icon: Icon; title: string; text: string }[] = [
   {
-    icon: "search",
-    title: "Discover",
-    description:
-      "Browse events and talent by category, or search for the person or show you're after.",
+    icon: MagnifyingGlass,
+    title: "Find your favourites",
+    text: "Browse celebrities and events by category, date or price.",
   },
   {
-    icon: "ticket",
-    title: "Book or request",
-    description:
-      "Buy tickets to an event, or commission a personalised video, shoutout, or appearance.",
+    icon: PaperPlaneTilt,
+    title: "Request or book",
+    text: "Ask for a personal video, invite a celebrity, or buy tickets in a few taps.",
   },
   {
-    icon: "video",
-    title: "Enjoy the moment",
-    description:
-      "Get your ticket, your video, or your confirmed appearance — delivered straight to you.",
+    icon: ShieldCheck,
+    title: "Pay safely",
+    text: "Video payments are held until delivery. Event requests are only charged once accepted.",
   },
 ];
 
-/**
- * The Figma frame for this section (under 6007:41251) is an unbuilt grey
- * placeholder with no content. Built to a reasonable spec here — see
- * docs/open-questions.md.
- */
+/** The lime explainer panel, with the brand's stripe motif in the corner. */
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-it-works-heading" className="flex flex-col gap-6">
-      <h2 id="how-it-works-heading" className="text-2xl font-bold text-text">
-        How It Works
+    <section
+      aria-labelledby="how-it-works"
+      className="relative flex flex-col gap-7 overflow-hidden rounded-[28px] bg-cta p-[clamp(24px,5vw,48px)] text-indigo-900"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-20 -top-20 size-[280px] rounded-full opacity-[0.12]"
+        style={{
+          background:
+            "repeating-linear-gradient(45deg,var(--indigo-900) 0 10px,transparent 10px 28px)",
+        }}
+      />
+      <h2 id="how-it-works" className="relative text-headline-sm tracking-[-0.02em]">
+        How Fannero works
       </h2>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {steps.map((step, index) => (
-          <div
-            key={step.title}
-            className="flex flex-col gap-3 rounded-xl border border-card-border bg-white p-5"
-          >
-            <div className="flex size-10 items-center justify-center rounded-full bg-lime-100 text-lime-500">
-              <Icon name={step.icon} className="size-5" />
-            </div>
-            <p className="text-sm font-semibold text-slate-400">Step {index + 1}</p>
-            <h3 className="text-base font-semibold text-ink">{step.title}</h3>
-            <p className="text-sm text-slate-500">{step.description}</p>
+      <div className="relative grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
+        {STEPS.map((step) => (
+          <div key={step.title} className="flex flex-col gap-2.5">
+            <span className="grid size-12 place-items-center rounded-[14px] bg-indigo-900 text-lime-400">
+              <step.icon size={22} weight="bold" />
+            </span>
+            <span className="text-[17px] font-bold">{step.title}</span>
+            <span className="text-sm leading-[1.55] text-indigo-800">{step.text}</span>
           </div>
         ))}
       </div>

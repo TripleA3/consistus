@@ -69,6 +69,47 @@ function pick(dir: string, pool: string[], prefix: string, id: string, name?: st
   return `/images/${dir}/${pool[hash(id) % pool.length]}.jpg`;
 }
 
+/**
+ * Photos for a whole list at once.
+ *
+ * Picking per record collides often — four records over eight photos is
+ * close to a coin flip, and two tiles side by side showing the same face
+ * reads as a bug. Each record still starts from the file named after it,
+ * or from its own hash, but a taken slot steps to the next free one, so
+ * a list no longer than the pool comes out with no repeats.
+ */
+function series<T>(
+  dir: string,
+  pool: string[],
+  prefix: string,
+  records: T[],
+  idOf: (record: T) => string,
+  nameOf: (record: T) => string | undefined,
+) {
+  const taken = new Set<string>();
+
+  return records.map((record) => {
+    const name = nameOf(record);
+    const named = name ? `${prefix}-${slug(name)}` : undefined;
+
+    if (named && pool.includes(named) && !taken.has(named)) {
+      taken.add(named);
+      return `/images/${dir}/${named}.jpg`;
+    }
+
+    const start = hash(idOf(record)) % pool.length;
+    for (let step = 0; step < pool.length; step += 1) {
+      const candidate = pool[(start + step) % pool.length];
+      if (!taken.has(candidate)) {
+        taken.add(candidate);
+        return `/images/${dir}/${candidate}.jpg`;
+      }
+    }
+    // More records than photos: wrap and allow repeats again.
+    return `/images/${dir}/${pool[start]}.jpg`;
+  });
+}
+
 export function talentPhoto(id: string, name?: string) {
   return pick("talent", TALENT, "celeb", id, name);
 }
@@ -79,4 +120,12 @@ export function eventPhoto(id: string, title?: string) {
 
 export function communityPhoto(id: string, name?: string) {
   return pick("community", COMMUNITY, "community", id, name);
+}
+
+export function talentPhotos<T extends { id: string; name?: string }>(records: T[]) {
+  return series("talent", TALENT, "celeb", records, (r) => r.id, (r) => r.name);
+}
+
+export function eventPhotos<T extends { id: string; title?: string }>(records: T[]) {
+  return series("events", EVENTS, "event", records, (r) => r.id, (r) => r.title);
 }

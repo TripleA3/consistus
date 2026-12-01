@@ -1,13 +1,18 @@
-import { CalendarBlank, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, CalendarBlank, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import Link from "next/link";
 import { Chip, ChipRow, EmptyState, Section } from "@/components/kit";
 import { AppShell } from "@/components/shell/AppShell";
 import { HeroPanel } from "@/components/home/HeroPanel";
 import { LiveTicker } from "@/components/home/LiveTicker";
 import { LevelCard } from "@/components/home/LevelCard";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { CommunityPosts } from "@/components/home/CommunityPosts";
+import { Footer } from "@/components/layout/Footer";
 import { CelebrityCard } from "@/components/cards/CelebrityCard";
 import { EventCard } from "@/components/cards/EventCard";
 import { fetchEvents } from "@/lib/api/events";
 import { fetchTalentUsers } from "@/lib/api/talents";
+import { eventPhotos, talentPhotos } from "@/lib/images";
 
 /** The filter row beside "Top celebrities", per the design. */
 const CELEB_FILTERS = ["All", "Music", "Comedy", "Film & TV", "Sports"];
@@ -24,8 +29,19 @@ export default async function HomePage() {
   const [events, talentUsers] = await Promise.all([fetchEvents(), fetchTalentUsers()]);
   const talents = talentUsers.filter((talent) => talent.talentProfile);
 
+  // Assigned across each list rather than per record, so no two tiles in
+  // the same grid fall back to the same photograph.
+  const talentPics = talentPhotos(talents);
+  const eventPics = eventPhotos(events);
+
   return (
-    <AppShell level={12} rewardLabel="1,250 pts" unreadNotifications name="Ada Okafor">
+    <AppShell
+      level={12}
+      rewardLabel="1,250 pts"
+      unreadNotifications
+      name="Ada Okafor"
+      footer={<Footer />}
+    >
       <HeroPanel name="Ada Okafor" />
       <LiveTicker />
 
@@ -53,19 +69,33 @@ export default async function HomePage() {
             body="Celebrities you can book will show up here."
           />
         ) : (
-          <div className="grid grid-cols-2 gap-4 min-[700px]:grid-cols-4">
-            {talents.map((talent) => (
-              <CelebrityCard key={talent.id} talent={talent} profile={talent.talentProfile!} />
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))]">
+            {talents.map((talent, index) => (
+              <CelebrityCard
+                key={talent.id}
+                talent={talent}
+                profile={talent.talentProfile!}
+                photo={talentPics[index]}
+              />
             ))}
           </div>
         )}
       </Section>
 
-      <Section
-        title="Don't miss these"
-        subtitle="Events happening near you"
-        action={{ label: "See all", href: "/events" }}
-      >
+      <section aria-labelledby="dont-miss" className="flex flex-col gap-5">
+        <div className="flex items-baseline gap-4">
+          <h2 id="dont-miss" className="text-headline-sm tracking-[-0.02em]">
+            Don&rsquo;t miss these events
+          </h2>
+          <Link
+            href="/events"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-bold text-link"
+          >
+            See more
+            <ArrowRight size={14} weight="bold" />
+          </Link>
+        </div>
+
         {events.length === 0 ? (
           <EmptyState
             icon={<CalendarBlank size={26} />}
@@ -73,13 +103,16 @@ export default async function HomePage() {
             body="When something is announced, it lands here first."
           />
         ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {events.map((event) => (
-              <EventCard key={event.id} event={event} />
+          <div className="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))]">
+            {events.map((event, index) => (
+              <EventCard key={event.id} event={event} photo={eventPics[index]} />
             ))}
           </div>
         )}
-      </Section>
+      </section>
+
+      <HowItWorks />
+      <CommunityPosts />
     </AppShell>
   );
 }
