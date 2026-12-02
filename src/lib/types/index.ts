@@ -51,6 +51,8 @@ export interface EventItem {
   organizerFollowers: number;
   highlights: string[];
   ticketTiers: TicketTier[];
+  /** When the organizer made it, which is what Analytics counts. */
+  createdAt: string;
 }
 
 export interface TicketTier {

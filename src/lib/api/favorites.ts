@@ -77,6 +77,7 @@ export async function fetchFavoriteEvents(userId: string): Promise<EventItem[]> 
     organizerName: row.events.organizerName,
     organizerFollowers: row.events.organizerFollowers,
     highlights: row.events.highlights,
+    createdAt: row.events.createdAt.toISOString(),
     ticketTiers: (tiersByEvent.get(row.events.id) ?? []).map((tier) => ({
       id: tier.id,
       eventId: tier.eventId,

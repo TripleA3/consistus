@@ -37,6 +37,7 @@ function toEventItem(
     organizerName: row.organizerName,
     organizerFollowers: row.organizerFollowers,
     highlights: row.highlights,
+    createdAt: row.createdAt.toISOString(),
     ticketTiers: tiers.map(toTicketTier),
   };
 }
