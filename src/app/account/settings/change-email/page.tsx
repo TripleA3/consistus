@@ -1,10 +1,6 @@
-import { RequireAuth } from "@/components/auth/RequireAuth";
-import { SecurityChangeFlow } from "@/components/account/SecurityChangeFlow";
+import { redirect } from "next/navigation";
 
+/** The change flow runs inline in Settings now. */
 export default function ChangeEmailPage() {
-  return (
-    <RequireAuth>
-      <SecurityChangeFlow field="email" />
-    </RequireAuth>
-  );
+  redirect("/account?tab=settings");
 }
