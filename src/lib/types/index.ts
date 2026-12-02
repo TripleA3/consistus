@@ -145,6 +145,11 @@ export interface TalentRequestWithTalent extends TalentRequest {
   talent: { id: string; name: string };
 }
 
+/** A request plus the fan who sent it, for the talent's inbox. */
+export interface TalentRequestWithFan extends TalentRequest {
+  fan: { id: string; name: string };
+}
+
 export type PaymentMethodType = "bank-transfer" | "card";
 
 export interface PaymentIntentResult {

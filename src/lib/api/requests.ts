@@ -9,6 +9,7 @@ import type {
   RequestType,
   TalentRequest,
   TalentRequestWithTalent,
+  TalentRequestWithFan,
 } from "@/lib/types";
 
 function toTalentRequest(row: typeof talentRequests.$inferSelect): TalentRequest {
@@ -67,6 +68,25 @@ export async function fetchRequestsByTalentId(talentId: string): Promise<TalentR
     .where(eq(talentRequests.talentId, talentId))
     .orderBy(desc(talentRequests.createdAt));
   return rows.map(toTalentRequest);
+}
+
+/**
+ * A talent's inbox, newest first, with the fan who sent each one — the
+ * inbox names them in the list and again in the detail pane.
+ */
+export async function fetchRequestsForTalent(
+  talentId: string,
+): Promise<TalentRequestWithFan[]> {
+  const rows = await db
+    .select()
+    .from(talentRequests)
+    .innerJoin(users, eq(users.id, talentRequests.fanId))
+    .where(eq(talentRequests.talentId, talentId))
+    .orderBy(desc(talentRequests.createdAt));
+  return rows.map((row) => ({
+    ...toTalentRequest(row.talent_requests),
+    fan: { id: row.users.id, name: row.users.name },
+  }));
 }
 
 export async function fetchRequestsByFanId(fanId: string): Promise<TalentRequest[]> {
