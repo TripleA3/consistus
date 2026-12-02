@@ -122,6 +122,18 @@ export function communityPhoto(id: string, name?: string) {
   return pick("community", COMMUNITY, "community", id, name);
 }
 
+/**
+ * A profile needs two different pictures — a portrait and a wider cover —
+ * and showing the same file twice reads as a mistake. The cover steps one
+ * along the pool from whatever the portrait took.
+ */
+export function talentProfilePhotos(id: string, name?: string) {
+  const portrait = talentPhoto(id, name);
+  const at = TALENT.findIndex((file) => portrait.endsWith(`${file}.jpg`));
+  const cover = TALENT[(Math.max(0, at) + 1) % TALENT.length];
+  return { portrait, cover: `/images/talent/${cover}.jpg` };
+}
+
 export function talentPhotos<T extends { id: string; name?: string }>(records: T[]) {
   return series("talent", TALENT, "celeb", records, (r) => r.id, (r) => r.name);
 }
