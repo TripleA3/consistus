@@ -1,48 +1,16 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { Button, Card } from "@/components/kit";
-import { TicketTierRow } from "@/components/checkout/TicketTierRow";
-import { OrderSummary } from "@/components/checkout/OrderSummary";
-import { useCheckout } from "@/lib/checkout/CheckoutContext";
+import { useEffect } from "react";
+import { useParams, useRouter } from "next/navigation";
 
-export default function SelectTicketPage() {
+/** The design keeps checkout on one screen; this step folded into it. */
+export default function CheckoutStepRedirect() {
   const router = useRouter();
-  const { event, quantities, setQuantity, lines } = useCheckout();
+  const params = useParams<{ id: string }>();
 
-  return (
-    <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
-      <div className="min-w-0 flex-1">
-        <Card>
-          {event.ticketTiers.length === 0 ? (
-            <p className="text-body-md text-muted-foreground">
-              No tickets are available for this event yet.
-            </p>
-          ) : (
-            event.ticketTiers.map((tier) => (
-              <TicketTierRow
-                key={tier.id}
-                tier={tier}
-                quantity={quantities[tier.id] ?? 0}
-                onChange={(quantity) => setQuantity(tier.id, quantity)}
-                saleEndsAt={event.startsAt}
-              />
-            ))
-          )}
-        </Card>
+  useEffect(() => {
+    router.replace(`/events/${params.id}/checkout`);
+  }, [router, params.id]);
 
-        <Button
-          size="lg"
-          block
-          className="mt-4"
-          disabled={lines.length === 0}
-          onClick={() => router.push(`/events/${event.id}/checkout/details`)}
-        >
-          Continue
-        </Button>
-      </div>
-
-      <OrderSummary />
-    </div>
-  );
+  return null;
 }

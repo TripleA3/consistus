@@ -1,7 +1,7 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/kit";
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 import { AppShell } from "@/components/shell/AppShell";
-import { StepIndicator } from "@/components/checkout/StepIndicator";
 import { CheckoutProvider } from "@/lib/checkout/CheckoutContext";
 import { fetchEventById } from "@/lib/api/events";
 
@@ -18,9 +18,16 @@ export default async function CheckoutLayout({
 
   return (
     <AppShell>
-      <PageHeader title="Checkout" subtitle={event.title} back={`/events/${event.id}`} />
-      <StepIndicator />
-      <CheckoutProvider event={event}>{children}</CheckoutProvider>
+      <div className="flex flex-col gap-5">
+        <Link
+          href={`/events/${event.id}`}
+          className="flex w-fit items-center gap-1.5 text-sm font-bold text-link"
+        >
+          <ArrowLeft size={14} weight="bold" />
+          Back to event
+        </Link>
+        <CheckoutProvider event={event}>{children}</CheckoutProvider>
+      </div>
     </AppShell>
   );
 }

@@ -13,12 +13,26 @@ const BACK = "cubic-bezier(.34, 1.56, .64, 1)"; // springy pops, overshoot
  * writing attributes onto React-owned nodes before their subtree hydrates
  * breaks hydration, and entries here are dropped when nodes are collected.
  */
-const bound = new WeakSet<Element>();
+let bound = new WeakSet<Element>();
 
 function markBound(el: Element) {
   if (bound.has(el)) return false;
   bound.add(el);
   return true;
+}
+
+/**
+ * Forgets every binding.
+ *
+ * App Router reuses DOM nodes across routes — navigate between two pages
+ * whose `main` holds a similarly-shaped wrapper and React keeps the same
+ * element. Left in the set, that node counts as already-animated on the
+ * new page, so the reveal is skipped while
+ * `.motion main > *` still holds it at opacity 0, and the page renders
+ * blank. Clearing on navigation lets a reused node reveal again.
+ */
+function forgetBindings() {
+  bound = new WeakSet<Element>();
 }
 
 type Flags = { reduced: boolean; canHover: boolean };
@@ -77,6 +91,16 @@ function setupReveals({ reduced }: Flags) {
       kind: el.getAttribute("data-reveal") ?? "up",
       delay: Number(el.getAttribute("data-delay") ?? 0),
     });
+  }
+
+  const byTarget = new Set(targets.map((t) => t.el));
+
+  // Anything under main that isn't going to be animated must not be left
+  // hidden by `.motion main > *`, whatever route it arrived on.
+  for (const section of Array.from(main.children)) {
+    if (section instanceof HTMLElement && !byTarget.has(section)) {
+      section.style.opacity = "1";
+    }
   }
 
   if (targets.length === 0) return () => {};
@@ -450,6 +474,9 @@ export function MotionProvider() {
       // on touch they fire on tap and stick.
       canHover: window.matchMedia("(hover: hover) and (pointer: fine)").matches,
     };
+
+    // A reused node from the previous route must be free to animate again.
+    forgetBindings();
 
     let cleanups: (() => void)[] = [];
     const scan = () => {
