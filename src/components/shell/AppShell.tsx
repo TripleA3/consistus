@@ -25,7 +25,9 @@ export function AppShell({ children, footer, ...bar }: AppShellProps) {
   return (
     <>
       <TopBar {...bar} />
-      <main className="mx-auto w-full max-w-[var(--page-max)] flex-1 px-[var(--gutter)] pb-10 pt-5">
+      {/* 24px top and 96px bottom, as every screen in the design has it —
+          the bottom also clears the tab bar, which shows up to 900px. */}
+      <main className="mx-auto w-full max-w-[var(--page-max)] flex-1 px-[var(--gutter)] pb-24 pt-6">
         {children}
       </main>
       {footer}

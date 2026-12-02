@@ -6,6 +6,8 @@
   --page-max: var(--container-max);
   --gutter: var(--gutter-mobile);
   --section-gap: var(--space-5);
+  /* Discover breathes wider than the rest: the design's own 56px. */
+  --discover-gap: 56px;
 }
 
 @media (min-width: 768px) {

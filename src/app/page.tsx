@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarBlank, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { Chip, ChipRow, EmptyState, Section } from "@/components/kit";
+import { Chip, ChipRow, EmptyState } from "@/components/kit";
 import { AppShell } from "@/components/shell/AppShell";
 import { HeroPanel } from "@/components/home/HeroPanel";
 import { LiveTicker } from "@/components/home/LiveTicker";
@@ -42,47 +42,63 @@ export default async function HomePage() {
       name="Ada Okafor"
       footer={<Footer />}
     >
-      <HeroPanel name="Ada Okafor" />
-      <LiveTicker />
+      {/* The design's Discover rhythm: 56px between sections, with the
+          ticker and level card pulled up tight under the hero. */}
+      <div className="flex flex-col gap-[var(--discover-gap)]">
+        <HeroPanel name="Ada Okafor" />
+        <LiveTicker className="-mt-8" />
 
-      {/* XP, level and streak aren't on the user record yet — the figures
-          below are the design's, and move onto the model with Prisma. */}
-      <LevelCard level={12} title="Superfan" xpIntoLevel={340} xpForLevel={1000} streakDays={6} />
+        {/* XP, level and streak aren't on the user record yet — the figures
+            below are the design's, and move onto the model with Prisma. */}
+        <LevelCard
+          className="-mt-9"
+          level={12}
+          title="Superfan"
+          xpIntoLevel={340}
+          xpForLevel={1000}
+          streakDays={6}
+        />
 
-      <Section
-        title="Top celebrities"
-        subtitle="Request a personal video or book them for your event."
-        aside={
-          <ChipRow label="Filter celebrities by category" className="hidden sm:flex">
-            {CELEB_FILTERS.map((label, index) => (
-              <Chip key={label} selected={index === 0}>
-                {label}
-              </Chip>
-            ))}
-          </ChipRow>
-        }
-      >
-        {talents.length === 0 ? (
-          <EmptyState
-            icon={<Sparkle size={26} />}
-            title="No talent yet"
-            body="Celebrities you can book will show up here."
-          />
-        ) : (
-          <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))]">
-            {talents.map((talent, index) => (
-              <CelebrityCard
-                key={talent.id}
-                talent={talent}
-                profile={talent.talentProfile!}
-                photo={talentPics[index]}
-              />
-            ))}
+        <section aria-labelledby="top-celebrities" className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="top-celebrities" className="mb-1 text-headline-sm tracking-[-0.02em]">
+                Top celebrities
+              </h2>
+              <p className="m-0 text-sm text-muted-foreground">
+                Request a personal video or book them for your event.
+              </p>
+            </div>
+            <ChipRow label="Filter celebrities by category" className="hidden sm:flex">
+              {CELEB_FILTERS.map((label, index) => (
+                <Chip key={label} selected={index === 0}>
+                  {label}
+                </Chip>
+              ))}
+            </ChipRow>
           </div>
-        )}
-      </Section>
 
-      <section aria-labelledby="dont-miss" className="flex flex-col gap-5">
+          {talents.length === 0 ? (
+            <EmptyState
+              icon={<Sparkle size={26} />}
+              title="No talent yet"
+              body="Celebrities you can book will show up here."
+            />
+          ) : (
+            <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))]">
+              {talents.map((talent, index) => (
+                <CelebrityCard
+                  key={talent.id}
+                  talent={talent}
+                  profile={talent.talentProfile!}
+                  photo={talentPics[index]}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section aria-labelledby="dont-miss" className="flex flex-col gap-5">
         <div className="flex items-baseline gap-4">
           <h2 id="dont-miss" className="text-headline-sm tracking-[-0.02em]">
             Don&rsquo;t miss these events
@@ -109,10 +125,11 @@ export default async function HomePage() {
             ))}
           </div>
         )}
-      </section>
+        </section>
 
-      <HowItWorks />
-      <CommunityPosts />
+        <HowItWorks />
+        <CommunityPosts />
+      </div>
     </AppShell>
   );
 }

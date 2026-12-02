@@ -23,11 +23,11 @@ const ITEMS: { icon: PhosphorIcon; text: string }[] = [
  * the motion layer, which doubles the content and animates it, and stops
  * entirely under reduced motion.
  */
-export function LiveTicker() {
+export function LiveTicker({ className = "" }: { className?: string }) {
   return (
     <div
       data-no-reveal
-      className="mb-6 overflow-hidden rounded-pill bg-card py-3 shadow-xs"
+      className={`overflow-hidden rounded-pill bg-card py-3 shadow-xs ${className}`}
       aria-label="Live activity"
     >
       {/* Rendered twice so -50% loops seamlessly. React owns both halves,

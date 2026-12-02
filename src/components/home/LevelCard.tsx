@@ -7,6 +7,7 @@ type LevelCardProps = {
   xpIntoLevel: number;
   xpForLevel: number;
   streakDays: number;
+  className?: string;
 };
 
 /**
@@ -20,12 +21,13 @@ export function LevelCard({
   xpIntoLevel,
   xpForLevel,
   streakDays,
+  className = "",
 }: LevelCardProps) {
   const pct = Math.max(0, Math.min(100, Math.round((xpIntoLevel / xpForLevel) * 100)));
   const remaining = Math.max(0, xpForLevel - xpIntoLevel);
 
   return (
-    <Card className="mb-[var(--section-gap)] flex flex-wrap items-center gap-4 p-5">
+    <Card className={`flex flex-wrap items-center gap-4 p-5 ${className}`}>
       {/* conic-gradient ring: cheaper than an SVG and themes for free. */}
       <span
         className="relative flex size-14 shrink-0 items-center justify-center rounded-full"
