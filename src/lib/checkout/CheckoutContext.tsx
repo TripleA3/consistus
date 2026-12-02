@@ -50,9 +50,15 @@ type CheckoutContextValue = {
 
 const CheckoutReactContext = createContext<CheckoutContextValue | null>(null);
 
-function storageKey(eventId: string) {
+/**
+ * Where a checkout in progress is kept. The event page's ticket picker
+ * seeds the same key, so a selection made there carries into checkout.
+ */
+export function checkoutStorageKey(eventId: string) {
   return `fannero-checkout-${eventId}`;
 }
+
+const storageKey = checkoutStorageKey;
 
 type StoredCheckoutState = Omit<CheckoutState, "event">;
 
