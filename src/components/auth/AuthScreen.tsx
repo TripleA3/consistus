@@ -53,9 +53,15 @@ export function AuthScreen({ mode }: { mode: Mode }) {
     try {
       // The design drops the talent/fan choice from sign-up: everyone starts
       // as a fan and adds a talent profile later, at /talent/onboarding.
-      if (mode === "sign-up") await signUp({ name, email, role: "fan" });
-      else await signIn(email);
-      router.push("/");
+      if (mode === "sign-up") {
+        await signUp({ name, email, role: "fan" });
+        // New accounts go through onboarding; the role they pick there is
+        // what the shell navigates by.
+        router.push("/onboarding");
+      } else {
+        await signIn(email);
+        router.push("/");
+      }
     } finally {
       setBusy(false);
     }
