@@ -7,7 +7,7 @@ import { fetchEvents } from "@/lib/api/events";
 export const dynamic = "force-dynamic";
 
 export default async function EventsPage({ searchParams }: PageProps<"/events">) {
-  const { category } = await searchParams;
+  const { category, tab } = await searchParams;
   const events = await fetchEvents();
 
   return (
@@ -22,6 +22,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
       <EventsBrowser
         events={events}
         initialCategory={typeof category === "string" ? category : "all"}
+        initialTab={tab === "hosting" ? "hosting" : "discover"}
       />
     </AppShell>
   );

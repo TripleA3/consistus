@@ -1,4 +1,10 @@
-import { ArrowRight, CalendarBlank, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowRight,
+  CalendarBlank,
+  GraduationCap,
+  Sparkle,
+  Trophy,
+} from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Chip, ChipRow, EmptyState } from "@/components/kit";
 import { AppShell } from "@/components/shell/AppShell";
@@ -125,6 +131,45 @@ export default async function HomePage() {
             ))}
           </div>
         )}
+        </section>
+
+        {/* The design's other two listing kinds reach the fan from here. */}
+        <section aria-labelledby="more-ways" className="flex flex-col gap-5">
+          <h2 id="more-ways" className="text-headline-sm tracking-[-0.02em]">
+            More ways to join in
+          </h2>
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))]">
+            <Link
+              href="/challenges"
+              className="flex items-center gap-4 rounded-3xl bg-card p-5 text-foreground shadow-xs transition-shadow hover:shadow-md"
+            >
+              <span className="grid size-12 flex-none place-items-center rounded-[16px] bg-cta text-cta-foreground">
+                <Trophy size={24} weight="bold" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-title-md">Challenges</span>
+                <span className="text-sm text-muted-foreground">
+                  Free to enter. Finish the tasks, win cash prizes.
+                </span>
+              </span>
+              <ArrowRight size={16} weight="bold" className="flex-none" />
+            </Link>
+            <Link
+              href="/training/creator-bootcamp"
+              className="flex items-center gap-4 rounded-3xl bg-card p-5 text-foreground shadow-xs transition-shadow hover:shadow-md"
+            >
+              <span className="grid size-12 flex-none place-items-center rounded-[16px] bg-accent text-accent-foreground">
+                <GraduationCap size={24} weight="bold" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-title-md">Virtual training</span>
+                <span className="text-sm text-muted-foreground">
+                  Multi-week programmes with live sessions and a community.
+                </span>
+              </span>
+              <ArrowRight size={16} weight="bold" className="flex-none" />
+            </Link>
+          </div>
         </section>
 
         <HowItWorks />

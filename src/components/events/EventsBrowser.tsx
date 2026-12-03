@@ -8,6 +8,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { EmptyState } from "@/components/kit";
 import { EventCard } from "@/components/cards/EventCard";
+import { HostingPanel } from "@/components/events/HostingPanel";
 import { eventPhotos } from "@/lib/images";
 import type { EventCategory, EventItem } from "@/lib/types";
 
@@ -125,9 +126,18 @@ const FIELD =
 type EventsBrowserProps = {
   events: EventItem[];
   initialCategory?: string;
+  /** "hosting" opens the organizer's own listings instead of Discover. */
+  initialTab?: Tab;
 };
 
-export function EventsBrowser({ events, initialCategory = "all" }: EventsBrowserProps) {
+type Tab = "discover" | "hosting";
+
+export function EventsBrowser({
+  events,
+  initialCategory = "all",
+  initialTab = "discover",
+}: EventsBrowserProps) {
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState("");
   const [date, setDate] = useState("any");
@@ -184,14 +194,48 @@ export function EventsBrowser({ events, initialCategory = "all" }: EventsBrowser
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="text-headline-md tracking-[-0.025em]">
-          {category === "all" ? "All events" : CATEGORY_LABEL.get(category)}
+          {tab === "hosting"
+            ? "My events"
+            : category === "all"
+              ? "All events"
+              : CATEGORY_LABEL.get(category)}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          {filtered.length} {filtered.length === 1 ? "event" : "events"}
+          {tab === "hosting"
+            ? "Events, training and challenges you run."
+            : `${filtered.length} ${filtered.length === 1 ? "event" : "events"}`}
         </p>
       </div>
 
-      <div className="flex gap-2">
+      {/* Discover and Hosting are the design's two sides of this screen. */}
+      <div role="tablist" aria-label="Events view" className="flex gap-5 border-b border-border">
+        {(
+          [
+            ["discover", "Discover"],
+            ["hosting", "Hosting"],
+          ] as const
+        ).map(([value, label]) => {
+          const on = tab === value;
+          return (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setTab(value)}
+              className={`-mb-px border-b-2 pb-2.5 text-body-md font-bold ${
+                on ? "border-primary text-foreground" : "border-transparent text-muted-foreground"
+              }`}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
+      {tab === "hosting" ? <HostingPanel /> : null}
+
+      <div className={`flex gap-2 ${tab === "hosting" ? "hidden" : ""}`}>
         <label className="flex h-12 min-w-0 flex-1 max-w-[520px] items-center gap-2.5 rounded-pill border border-input bg-card px-4 text-muted-foreground">
           <MagnifyingGlass size={16} weight="bold" className="shrink-0" />
           <input
@@ -220,7 +264,9 @@ export function EventsBrowser({ events, initialCategory = "all" }: EventsBrowser
         </button>
       </div>
 
-      <div className="flex flex-wrap items-start gap-5">
+      <div
+        className={`flex flex-wrap items-start gap-5 ${tab === "hosting" ? "hidden" : ""}`}
+      >
         <aside
           className={`${
             panelOpen ? "flex" : "hidden min-[900px]:flex"

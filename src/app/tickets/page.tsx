@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   CalendarBlank,
+  Camera,
   CalendarPlus,
   CaretLeft,
   CaretRight,
@@ -248,8 +250,9 @@ function TicketStub({
           </div>
         </dl>
 
-        {upcoming ? (
-          <div className="mt-auto flex flex-wrap gap-2 px-5 pb-5">
+        <div className="mt-auto flex flex-wrap gap-2 px-5 pb-5">
+          {upcoming ? (
+            <>
             <a
               href={icsHref(order)}
               download={`${order.reference}.ics`}
@@ -267,8 +270,17 @@ function TicketStub({
               <NavigationArrow size={16} weight="bold" />
               Directions
             </a>
-          </div>
-        ) : null}
+            </>
+          ) : null}
+          {/* Make a post about it — the design reaches the booth from here. */}
+          <Link
+            href={`/photo-booth?event=${order.event.id}&mode=${upcoming ? "going" : "was"}`}
+            className="flex h-11 items-center gap-2 rounded-pill border border-input px-4 text-sm font-bold text-foreground hover:bg-accent"
+          >
+            <Camera size={16} weight="bold" />
+            Photo booth
+          </Link>
+        </div>
       </div>
 
       {/* The stub: perforated edge, notched corners, and the door code. */}
