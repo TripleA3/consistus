@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon as PhosphorIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/kit";
+import { useAuth } from "@/lib/auth/AuthContext";
 
 const QUICK: { label: string; icon: PhosphorIcon; href: string }[] = [
   { label: "Concerts", icon: MusicNote, href: "/events?category=concerts" },
@@ -26,7 +27,10 @@ const QUICK: { label: string; icon: PhosphorIcon; href: string }[] = [
  * and the photo panel with its delivery card. The panel is hidden below
  * lg, where the design stacks to the copy alone.
  */
-export function HeroPanel({ name }: { name: string }) {
+/** `name` is optional: with none, the greeting follows the signed-in user. */
+export function HeroPanel({ name }: { name?: string }) {
+  const { user } = useAuth();
+  const greeting = name ?? user?.name ?? "there";
   const router = useRouter();
 
   function onSearch(event: FormEvent<HTMLFormElement>) {
@@ -43,7 +47,7 @@ export function HeroPanel({ name }: { name: string }) {
       <div className="relative z-10 flex flex-col gap-6 p-[clamp(24px,5vw,56px)]">
         <p className="flex items-center gap-3 text-label-lg">
           <span className="h-0.5 w-7 rounded-pill bg-cta" />
-          Good evening, {name.split(" ")[0]}
+          Good evening, {greeting.split(" ")[0]}
         </p>
 
         <h1 className="text-display-sm leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">

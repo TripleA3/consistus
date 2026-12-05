@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/lib/auth/AuthContext";
 import { Bell } from "@phosphor-icons/react/dist/ssr";
 import { NAV_BY_ROLE, isActive, type Role } from "@/lib/roles";
 import { useRole } from "@/components/shell/useRole";
@@ -33,10 +34,15 @@ export function TopBar({
   rewardLabel,
   unreadNotifications = false,
   avatarUrl,
-  name = "You",
+  name,
 }: TopBarProps) {
   const pathname = usePathname();
   const { role } = useRole();
+  const { user } = useAuth();
+  // Screens that know the viewer pass a name; the rest fall back to the
+  // signed-in account, so the avatar is never a stranger's initial.
+  const shownName = name ?? user?.name ?? "You";
+  const shownAvatar = avatarUrl ?? user?.avatarUrl;
   const items = NAV_BY_ROLE[role];
   const reward = REWARD[role];
   const shownLevel = level ?? reward.level;
@@ -117,16 +123,16 @@ export function TopBar({
           </Link>
 
           <Link href="/account" aria-label="Account" className="shrink-0">
-            {avatarUrl ? (
+            {shownAvatar ? (
               // eslint-disable-next-line @next/next/no-img-element -- avatar URLs are arbitrary remote hosts
               <img
-                src={avatarUrl}
-                alt={name}
+                src={shownAvatar}
+                alt={shownName}
                 className="size-10 rounded-full object-cover"
               />
             ) : (
               <span className="grid size-10 place-items-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">
-                {name.charAt(0).toUpperCase()}
+                {shownName.charAt(0).toUpperCase()}
               </span>
             )}
           </Link>

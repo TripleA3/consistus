@@ -7,7 +7,7 @@ import { toUser } from "@/db/mappers";
 import type { TalentCategory, User, UserRole } from "@/lib/types";
 
 /** The one seed account sign-in always resolves to, per the brief's approved default. */
-const DEMO_ACCOUNT_EMAIL = "amara@example.com";
+const DEMO_ACCOUNT_EMAIL = "nia@example.com";
 
 async function loadUserWithProfile(userId: string): Promise<User | undefined> {
   const [row] = await db.select().from(users).where(eq(users.id, userId));
@@ -35,7 +35,7 @@ export async function signIn(): Promise<User> {
   const [created] = await db
     .insert(users)
     .values({
-      name: "Amara Divine",
+      name: "Nia Kalu",
       email: DEMO_ACCOUNT_EMAIL,
       roles: ["fan", "talent"],
     })
@@ -46,11 +46,11 @@ export async function signIn(): Promise<User> {
     .values({
       userId: created.id,
       category: "artist",
-      bio: "Afrobeats vocalist and songwriter. Available for shoutouts, duets and live appearances.",
-      verified: false,
+      bio: "Grammy-winning singer from Lagos. I read every request myself. Tell me who it's for and what matters to them, and I'll make it personal.",
+      verified: true,
       ratePerVideo: 60000,
-      ratePerAppearance: 400000,
-      followerCount: 542000,
+      ratePerAppearance: 1500000,
+      followerCount: 2100000,
     })
     .returning();
 

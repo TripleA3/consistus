@@ -45,13 +45,12 @@ export default async function HomePage() {
       level={12}
       rewardLabel="1,250 pts"
       unreadNotifications
-      name="Ada Okafor"
       footer={<Footer />}
     >
       {/* The design's Discover rhythm: 56px between sections, with the
           ticker and level card pulled up tight under the hero. */}
       <div className="flex flex-col gap-[var(--discover-gap)]">
-        <HeroPanel name="Ada Okafor" />
+        <HeroPanel />
         <LiveTicker className="-mt-8" />
 
         {/* XP, level and streak aren't on the user record yet — the figures
