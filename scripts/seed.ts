@@ -16,13 +16,13 @@
  *
  * Runs as part of `npm run build` (after migrations), so a deployment
  * against a brand-new database comes up with content rather than an empty
- * app. It bails out the moment it finds any existing user, so it only ever
- * populates a genuinely empty database and never touches real data — but
+ * app. It bails the moment it finds an event, so it only ever populates a
+ * database with no catalogue in it, and never touches real data — but
  * that also makes it demo scaffolding, not a production data pipeline:
  * drop it from the build once this app has real users.
  */
 import "dotenv/config";
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import { db } from "../src/db";
 import {
   events,
@@ -143,6 +143,9 @@ const seedTalents: SeedTalent[] = [
   },
 ];
 
+/** The fan the sample requests come from. */
+const DEMO_FAN_EMAIL = "ada@example.com";
+
 /** Midnight-anchored date `days` from the day the seed runs, at `hour`. */
 function dayFromNow(days: number, hour: number, minute = 0) {
   const date = new Date();
@@ -175,11 +178,22 @@ function daysUntil(date: Date) {
 }
 
 async function main() {
-  const [alreadySeeded] = await db.select({ id: users.id }).from(users).limit(1);
-  if (alreadySeeded) {
-    console.log("Database already has users — skipping seed to avoid duplicates.");
+  // Gate on content, not on users. The stubbed sign-in provisions a demo
+  // account on first use (see src/lib/api/auth.ts), so a database that has
+  // only been visited — not populated — still has a user row, and gating on
+  // users would leave a freshly cleared database permanently empty.
+  const [hasContent] = await db.select({ id: events.id }).from(events).limit(1);
+  if (hasContent) {
+    console.log("Database already has events — skipping seed to avoid duplicates.");
     return;
   }
+
+  // The stubbed sign-in provisions its demo account on first use, so one of
+  // the addresses below may already exist on a database that was cleared and
+  // then visited before this ran. Clear those out — and only those — so the
+  // insert below doesn't collide on the unique email.
+  const demoEmails = [...seedTalents.map((talent) => talent.email), DEMO_FAN_EMAIL];
+  await db.delete(users).where(inArray(users.email, demoEmails));
 
   const talentIdByKey = new Map<string, string>();
   for (const talent of seedTalents) {
@@ -210,7 +224,7 @@ async function main() {
 
   const [demoFan] = await db
     .insert(users)
-    .values({ name: "Ada Okafor", email: "ada@example.com", roles: ["fan"] })
+    .values({ name: "Ada Okafor", email: DEMO_FAN_EMAIL, roles: ["fan"] })
     .returning();
 
   /**
